@@ -100,22 +100,22 @@ if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
 <main>
 
   <h1>Privacy Policy</h1>
-  <p class="date">Effective 17 November 2026</p>
+  <p class="date">Effective 26 November 2026</p>
 
   <p>Weave is a lists and tasks app for iPhone, Android, Mac and Windows, made by Mayank Mobile Dev ("we"). This policy explains what data Weave handles and why.</p>
 
   <div class="summary">
     <p>In short</p>
     <ul>
-      <li>Without an account, your lists and tasks stay on your device. If the app runs into an error, it sends us a crash report (never your tasks, lists or email); you can turn this off in Settings.</li>
-      <li>With an account, your lists and tasks are stored on our server so your devices can sync.</li>
+      <li>Without an account, your lists, tasks, pages and images stay on your device. If the app runs into an error, it sends us a crash report (never your tasks, lists or email); you can turn this off in Settings.</li>
+      <li>With an account, your lists, tasks, pages and images are stored on our server so your devices can sync.</li>
       <li>No ads, no analytics, no tracking, and we never sell your data.</li>
       <li>You can delete your account and all its data from the app at any time.</li>
     </ul>
   </div>
 
   <h2>Using Weave without an account</h2>
-  <p>Weave works fully offline. Your lists, tasks, due dates and reminders are saved only in the app's storage on your device. Reminders are scheduled by your device's own notification system. Your lists and tasks are never sent to us. The only thing that can leave your device is a crash report (see <a href="#crash-reports">Crash reports</a> below).</p>
+  <p>Weave works fully offline. Your lists, tasks, pages, images, due dates and reminders are saved only in the app's storage on your device. Reminders are scheduled by your device's own notification system. Your lists and tasks are never sent to us. The only thing that can reach us is a crash report (see <a href="#crash-reports">Crash reports</a> below). Your device also contacts websites for <a href="#pages">link previews</a> and its app store for <a href="#updates">update checks</a>, as described below.</p>
 
   <h2>Using Weave with an account</h2>
   <p>Signing in is optional and turns on sync between your devices. When you sign in, we store:</p>
@@ -124,11 +124,17 @@ if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
     <tbody>
       <tr><td>Your email address and password</td><td>To create your account and sign you in. Passwords are stored hashed by our authentication provider, never in plain text.</td></tr>
       <tr><td>Your lists and tasks (names, text, due dates, reminders, repeat settings and order)</td><td>To sync them to your other signed-in devices.</td></tr>
+      <tr><td>Your task pages: their text, the images you add and saved link previews (see <a href="#pages">Pages, images and link previews</a>)</td><td>To sync them to your other signed-in devices.</td></tr>
       <tr><td>Each signed-in device's name, type (for example iPhone or Windows) and when it last synced</td><td>To show your devices in Settings and label edits made on different devices.</td></tr>
     </tbody>
   </table>
   <p>This data is used only to provide sync. It is not used for advertising, profiling or any other purpose, and it is not shared with anyone except the service providers below.</p>
   <p>We process this data because it is needed to provide the sync service you sign up for (performance of a contract). It is stored on servers in Mumbai, India. If you live in the European Economic Area or the UK, this means your data is transferred outside it, and Supabase protects such transfers with Standard Contractual Clauses.</p>
+
+  <h2 id="pages">Pages, images and link previews</h2>
+  <p>Each task can have a page where you write more, add images and paste links. What you put on a page is stored like your tasks: on your device, and, if you have an account, synced to your other devices through your account.</p>
+  <p><strong>Images.</strong> When you add an image, Weave shrinks it on your device first and removes its hidden metadata (such as EXIF and PNG text), including any location the photo carries. Weave only sees the photos you choose; it never reads your photo library on its own. The shrunken image is kept in a private storage folder that only your account can read, and is synced to your devices. When an image is no longer used (you removed it from the page, and it is not in a kept conflict copy or a link card), it is deleted no sooner than 30 days later, at a later daily cleanup on one of your devices, from your storage folder and your devices. Images belonging to a task you delete permanently are deleted from your storage folder and your devices as well. If you delete your account, your images are deleted too: the app deletes them when you confirm, and a scheduled cleanup removes any that remain. Each account can store up to 100 MB of images. Without an account, images stay on your device.</p>
+  <p><strong>Link previews.</strong> When a link sits on its own line on a page, Weave can show a card with the page's title and picture. Your device fetches the linked page itself, the same way opening the link would, so the website (and the host of its preview picture) sees your device's IP address. Weave's servers never fetch your links for this. The card (title, short description, picture) is saved with the task and syncs to your other devices, so they don't fetch it again. The card's picture stays as long as the card stays with the task. The Link previews setting is per device: turning it off in Settings stops this device fetching link pages; your other devices that still have it on may fetch them.</p>
 
   <h2 id="crash-reports">Crash reports</h2>
   <p>When Weave runs into an error or crashes, it sends a crash report so we can find and fix the problem. A crash report contains:</p>
@@ -143,18 +149,22 @@ if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
   <p>Crash reports are sent whether or not you have an account. You can turn them off at any time: Settings → Crash reports → Send crash reports. Reports already sent are kept for up to 30 days and then deleted.</p>
   <p>We process crash reports because we have a legitimate interest in keeping Weave working and fixing errors; you can object at any time by turning them off.</p>
 
+  <h2 id="updates">Checking for updates</h2>
+  <p>To tell you when a new version of Weave is out, the app checks your device's store. On iPhone, iPad and Mac it asks Apple's public App Store lookup for the latest version, sending Weave's app identifier and the US storefront code (<code>us</code>), which is the same for everyone. It sends no account details or personal data. Apple receives your device's IP address, as it does for any web request. On Android and Windows the check happens inside Google Play or the Microsoft Store, under their own privacy policies. Update checks only run in the store versions of Weave, and nothing is installed unless you tap to update.</p>
+
   <h2>Service providers</h2>
   <ul>
-    <li><strong>Supabase</strong> hosts the account and sync service (database and authentication). It processes the data above on our behalf. See the <a href="https://supabase.com/privacy">Supabase privacy policy</a>.</li>
+    <li><strong>Supabase</strong> hosts the account and sync service (database, authentication and image storage). It processes the data above on our behalf. See the <a href="https://supabase.com/privacy">Supabase privacy policy</a>.</li>
     <li><strong>Sentry</strong> (Functional Software, Inc.) receives crash reports and stores them on our behalf in the United States. See the <a href="https://sentry.io/privacy/">Sentry privacy policy</a>. Sentry protects transfers from the EEA and UK with Standard Contractual Clauses.</li>
-    <li><strong>App stores.</strong> When you download Weave, Apple, Google or Microsoft may collect data under their own privacy policies. We don't control that data.</li>
+    <li><strong>Brevo</strong> sends the sign-in and account emails on our behalf, so it receives your email address when we send you one. See the <a href="https://www.brevo.com/legal/privacypolicy/">Brevo privacy policy</a>.</li>
+    <li><strong>App stores.</strong> Apple, Google and Microsoft provide the app stores that deliver Weave and its updates, and update checks go through them. They may collect data under their own privacy policies. We don't control that data.</li>
   </ul>
 
   <h2>What we don't collect</h2>
   <ul>
     <li>No analytics, usage tracking or advertising identifiers.</li>
     <li>No screenshots, screen recordings or text from your lists in crash reports.</li>
-    <li>No location, contacts, photos, camera or microphone access.</li>
+    <li>No location, contacts, camera or microphone access. Weave reads only the photos you pick to add to a page, and removes their location data before saving them.</li>
   </ul>
 
   <h2 id="website">About this website</h2>
@@ -166,14 +176,14 @@ if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
   <h2 id="delete-account">Keeping and deleting your data</h2>
   <ul>
     <li>We keep your account data while your account exists.</li>
-    <li><strong>Delete your account</strong> in the app: Settings → Delete account. This removes your account, your synced lists and tasks, and your device list from our server.</li>
+    <li><strong>Delete your account</strong> in the app: Settings → Delete account. This removes your account, your synced lists, tasks and pages, your images and your device list from our server.</li>
     <li><strong>Sign out</strong> to remove your synced data from a device. Your account stays on the server.</li>
     <li>Data that exists only on your device is removed when you uninstall the app.</li>
     <li>You can also email us to ask for a copy of your data or for its deletion.</li>
     <li>After deletion, copies may remain in our hosting provider's encrypted backups for up to 30 days, until those backups are overwritten. They are not used or restored in that time.</li>
     <li>Crash reports are kept for up to 30 days. They aren't linked to your account, so deleting your account doesn't find them; they expire on their own.</li>
   </ul>
-  <p><strong>Delete your account without the app:</strong> email <a href="mailto:mobiledev.mayank@gmail.com?subject=Delete%20my%20Weave%20account">mobiledev.mayank@gmail.com</a> from your account's email address with the subject "Delete my Weave account". We delete the account, its synced lists and tasks, and its device list within 30 days and confirm by email. Nothing else is kept, apart from the temporary backups described above and anything the law requires us to keep.</p>
+  <p><strong>Delete your account without the app:</strong> email <a href="mailto:mobiledev.mayank@gmail.com?subject=Delete%20my%20Weave%20account">mobiledev.mayank@gmail.com</a> from your account's email address with the subject "Delete my Weave account". We delete the account, its synced lists, tasks, pages and images, and its device list within 30 days and confirm by email. Nothing else is kept, apart from the temporary backups described above and anything the law requires us to keep.</p>
 
   <h2>Children</h2>
   <p>Weave is not directed at children under 13, and we don't knowingly collect personal data from them. If you believe a child has created an account, contact us and we will delete it.</p>

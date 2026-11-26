@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weave: What's new</title>
+<meta name="description" content="What changed in each version of Weave.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+  @font-face { font-family: "Geist"; src: url("../fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Geist"; src: url("../fonts/Geist-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  :root {
+    --yellow: #F5C84C;
+    --ink: #141414;
+    --paper: #F1F1EF;
+    --white: #FFFFFF;
+    --soft: #55554F;
+    --line: #DCDAD3;
+    --m: clamp(16px, 3vw, 44px);
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--yellow); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+  .bar { display: flex; align-items: center; height: 64px; padding: 0 var(--m); background: var(--ink); color: var(--paper); }
+  .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 500; font-size: 18px; letter-spacing: -.02em; margin-right: auto; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .bar .back { color: inherit; font-size: 15px; text-decoration: none; }
+  .bar .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bar :focus-visible { outline-color: var(--yellow); }
+
+  main { max-width: 720px; margin: 0 auto; padding: 56px 16px 96px; }
+  h1, h2 { font-weight: 500; letter-spacing: -.03em; }
+  h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.05; margin: 0 0 12px; }
+  h2 { font-size: 22px; line-height: 1.25; margin: 48px 0 8px; scroll-margin-top: 16px; }
+  .when { margin: 0 0 8px; font-size: 15px; }
+  .muted { color: var(--soft); }
+  .date { display: inline-block; background: var(--yellow); color: var(--ink); border-radius: 6px; padding: 0 8px; font-size: 15px; font-weight: 500; margin: 0; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: var(--yellow); }
+  .summary {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .summary::after { content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px; background: var(--ink); border-bottom-left-radius: 28px; }
+  .summary p { margin: 0 0 8px; font-weight: 500; }
+  .summary ul { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; }
+  h3 { font-size: 18px; font-weight: 500; letter-spacing: -.02em; margin: 28px 0 4px; }
+  h3 + p { margin-top: 0; }
+  .on { display: inline-block; font-size: 13px; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 6px; vertical-align: 2px; font-weight: 400; letter-spacing: 0; }
+  .lead { font-size: 19px; margin: 0 0 8px; }
+
+  .foot { background: var(--yellow); color: var(--ink); padding: 40px var(--m); }
+  .foot-in { max-width: 720px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 15px; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; }
+  .foot li { margin: 0; }
+
+  @media (max-width: 520px) {
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    td { border: 0; padding: 2px 0; }
+    td:first-child { font-weight: 500; }
+  }
+</style>
+<script>
+/* Opened from disk (file://), folders don't open their index.html, so point folder links at it. No effect on the live site. */
+if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[href]').forEach((a) => {
+    const h = a.getAttribute('href');
+    if (/^(https?:|mailto:|#)/.test(h)) return;
+    const [path, hash] = h.split('#');
+    if (path === '' || !path.endsWith('/')) return;
+    a.setAttribute('href', path + 'index.html' + (hash !== undefined ? '#' + hash : ''));
+  });
+});
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="57" fill="#F5C84C"/><path d="M128 0H199A57 57 0 0 1 256 57V128A128 128 0 0 1 128 0Z" fill="#141414"/></svg>
+    Weave
+  </a>
+  <a class="back" href="../">Back to Weave</a>
+</header>
+<main>
+  <!--
+    How to add a version: copy a whole <section> below, paste it ABOVE the
+    existing ones (newest first), then update its id (v + version number),
+    the h2, the date line and the bullets.
+  -->
+
+  <h1>What's new</h1>
+  <p class="muted">What changed in each version of Weave, newest first.</p>
+
+  <!-- EDIT before release: the version name in the id, the h2 and the
+       date line, once it's decided (1.0.1 if any store already has 1.0.0
+       public). The app opens this page without an anchor, so the id only
+       matters for links. -->
+  <section id="v1.0.1">
+    <h2>Weave 1.0.1: every task gets a page</h2>
+    <p class="muted when">December 2026</p>
+    <p class="lead">A task used to be one line. Now it can hold the whole story: the plan, the photo, the link you keep losing.</p>
+
+    <div class="summary">
+      <p>In one breath</p>
+      <ul>
+        <li>Open any task into a page for notes, images and links.</li>
+        <li>Date, time, reminder and repeat now live on one line.</li>
+        <li>Links in task titles are clickable.</li>
+        <li>Weave can open when your computer starts, and stays out of the way.</li>
+        <li>A faster mini bar, clearer sync, and a pile of crash fixes.</li>
+      </ul>
+    </div>
+
+    <h3>A page behind every task</h3>
+    <p>Click the expand arrow on a task (on a phone, it's in the task's details) and it opens into a full page. Write as much as you like: headings and lists work the way you'd type them. Paste or drag in a photo, a screenshot or a receipt. Paste a link on its own line and it turns into a neat card with the page's title. Need it elsewhere? Export the page as a Markdown file.</p>
+    <p class="muted">Images sync to your other devices. You get 100 MB for them per account.</p>
+
+    <h3>When, in one line</h3>
+    <p>Due date, time, reminder and repeat used to be four separate settings. Now there's one <b>When</b> line and one small window: pick a day, a time, "15 min early", "every Monday", done. Changed your mind? Retype the task with a new day ("dentist fri") and the date follows.</p>
+
+    <h3>Links in titles just work</h3>
+    <p>Put a link in a task title and it's underlined and ready: click (or tap) to open it. Right-click, or long-press on a phone, to copy it. In the mini bar you can now edit a title right where it is.</p>
+
+    <h3>Opens when you start your computer <span class="on">Mac</span><span class="on">Windows</span></h3>
+    <p>Turn on <b>Settings → Startup</b> and Weave starts quietly with your computer: your mini bars are there, the main window isn't in your face. On Windows, opening Weave twice now brings up the copy that's already running instead of starting a second one.</p>
+
+    <h3>A snappier mini bar <span class="on">Mac</span><span class="on">Windows</span></h3>
+    <ul>
+      <li>Resizing is instant.</li>
+      <li>The panel opens over full-screen apps.</li>
+      <li>The tray sheet opens on the screen you clicked, not always the main one.</li>
+      <li>Select part of a title and copy it. <span class="on">Mac</span></li>
+      <li>Your bars stay put when you open and close Mission Control. <span class="on">Mac</span></li>
+    </ul>
+
+    <h3>Sync you can see</h3>
+    <p>The sync line now tells you plainly what's happening. If something didn't go through, <b>Retry</b> is right there; if you're impatient, so is <b>Sync now</b>.</p>
+
+    <h3>Never miss an update</h3>
+    <p>When a new Weave is out, a small line in Up next says so, with a button that takes you straight to the update. After you update, a "What's new" line brings you here once. You can also check any time in <b>Settings → Updates</b>.</p>
+
+    <h3>Smaller things</h3>
+    <ul>
+      <li>A short, friendly opening on Mac and Windows.</li>
+      <li>One Weave logo, sharp in both light and dark.</li>
+      <li>Fixed: a crash when quitting from the tray. <span class="on">Windows</span></li>
+      <li>Fixed: a rare crash when quitting with mini bars open. <span class="on">Mac</span></li>
+      <li>Fixed: a crash in dialogs with a floating or split keyboard. <span class="on">iPad</span></li>
+      <li>Plenty of smaller stability fixes, found through our crash reports.</li>
+    </ul>
+  </section>
+
+  <section id="v1.0.0">
+    <h2>Weave 1.0.0</h2>
+    <p class="muted when">November 2026</p>
+    <p>First release.</p>
+    <ul>
+      <li>Lists and tasks that sync across your devices.</li>
+      <li>Up next: what's due today and later this week.</li>
+      <li>Reminders that ring on every signed-in device.</li>
+      <li>Quick capture from anywhere (desktop hotkey).</li>
+    </ul>
+  </section>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul>
+      <li><a href="../">Weave</a></li>
+      <li><a href="../whats-new/">What's new</a></li>
+      <li><a href="../privacy/">Privacy policy</a></li>
+      <li><a href="../support/">Support</a></li>
+    </ul>
+    <span>© 2026 Mayank Mobile Dev</span>
+  </div>
+</footer>
+</body>
+</html>

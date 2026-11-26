@@ -128,8 +128,10 @@ flutter test test/store/store_raw_test.dart test/store/mini_bar_raw_test.dart --
 - **Sync:** optional email sign-in syncs phone, Mac and PC. When two devices edit at once, both changes are kept.
 - **Mini bar:** on Mac and Windows only, switched on in Settings → Mini bar.
 - **Data:**
-  - no ads, analytics, tracking or crash reporting;
-  - Supabase stores only the email, the synced changes and the devices (name, platform, last seen);
+  - no ads, analytics or tracking; crash reports go to Sentry (on by default, off in Settings → Crash reports);
+  - Supabase stores the email, the synced changes (incl. task pages), images (private storage, 100 MB per account) and the devices (name, platform, last seen);
+  - link previews are fetched by the device itself; store builds check their app store for updates;
+  - sign-in emails go out through Brevo;
   - not end-to-end encrypted;
   - the account is deleted from Settings → Delete account.
 - **Release state:**
