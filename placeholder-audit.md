@@ -13,3 +13,12 @@ No lorem ipsum, TODO/TBD text, dummy content, or dead `href="#"` links found. Al
 | 5 | What's new page not linked | `whats-new/` | Only opened from inside the app | **Done:** now linked from the footer of every page and from the 404 page | None |
 | 6 | Custom domain | `README.md:8` (not on the site) | "Later, add the custom domain `weave.mobilemayank.com`" | Still a to-do | Set up the domain in Netlify |
 | — | Demo input example text | `index.html:383` | `placeholder="Call mum tomorrow 6pm"` | Example text in the demo input, not a placeholder | None |
+
+## Pending: App Store link
+
+The iPhone and Mac links still point to TestFlight (`https://testflight.apple.com/join/XKDmnzjf`), but the text says "App Store". Once the app is live, replace the link in these 3 places:
+
+- `index.html`: iPhone button and Mac button in the `#get` section
+- `support/index.html`: "get it on the App Store" line
+
+New link: `https://apps.apple.com/app/weave-tasks-to-do-list/id6833441810`. It returned 404 on 2026-12-01 because the app isn't released yet.
