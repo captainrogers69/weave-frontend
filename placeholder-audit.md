@@ -6,7 +6,7 @@ No lorem ipsum, TODO/TBD text, dummy content, or dead `href="#"` links found. Al
 
 | # | Item | Location | What it says | Issue | Suggested action |
 |---|------|----------|--------------|-------|------------------|
-| 1 | What's new 1.0.1 entry | `whats-new/index.html:115-121` | "Weave 1.0.1: every task gets a page", dated "December 2026" | Hidden comment says "EDIT before release". Version number and date aren't final, but the entry is live. | Confirm version and date, or hide the entry until release |
+| 1 | What's new 1.0.1 entry | `whats-new/index.html:115-121` | "Weave 1.0.1: every task gets a page", dated "December 2026" | Hidden comment says "EDIT before release". Version number and date aren't final, but the entry is live. | **Done:** 1.0.1 confirmed (1.0.0+3 is live), dated 1 December 2026, EDIT comment removed |
 | 2 | Windows availability | `index.html:503` (also `:7`, `:10`, `:370`, `:424`, `:443`, `:467`) | "On Windows? Email us and we'll tell you when it's ready." | The hero, meta tags and "Search on PC" screenshot say it syncs "phone, Mac and PC", which reads as if Windows is available now | **Done:** Windows button and support-page link now point to the Microsoft Store. The email-us line is gone. |
 | 3 | End-to-end encryption promise | `privacy/index.html:174` | "We plan to add end-to-end encryption in a future version" | Promises a future feature in the privacy policy | Keep only if you mean to deliver it, or soften the wording |
 | 4 | Beta wording | `index.html:359`, `:373`, `:480`, `:503`, `:512`; `support/index.html:114` | "Join the beta", "Free while in beta", "Weave is in beta" | Deliberate, but it will go out of date at launch | Update at launch |
