@@ -1,0 +1,15 @@
+# Placeholder / "coming soon" audit
+
+Date: 2026-12-01
+
+No lorem ipsum, TODO/TBD text, dummy content, or dead `href="#"` links found. All links point to real pages, TestFlight, Google Play, or mailto.
+
+| # | Item | Location | What it says | Issue | Suggested action |
+|---|------|----------|--------------|-------|------------------|
+| 1 | What's new 1.0.1 entry | `whats-new/index.html:115-121` | "Weave 1.0.1: every task gets a page", dated "December 2026" | Hidden comment says "EDIT before release". Version number and date aren't final, but the entry is live. | Confirm version and date, or hide the entry until release |
+| 2 | Windows availability | `index.html:503` (also `:7`, `:10`, `:370`, `:424`, `:443`, `:467`) | "On Windows? Email us and we'll tell you when it's ready." | The hero, meta tags and "Search on PC" screenshot say it syncs "phone, Mac and PC", which reads as if Windows is available now | **Done:** Windows button and support-page link now point to the Microsoft Store. The email-us line is gone. |
+| 3 | End-to-end encryption promise | `privacy/index.html:174` | "We plan to add end-to-end encryption in a future version" | Promises a future feature in the privacy policy | Keep only if you mean to deliver it, or soften the wording |
+| 4 | Beta wording | `index.html:359`, `:373`, `:480`, `:503`, `:512`; `support/index.html:114` | "Join the beta", "Free while in beta", "Weave is in beta" | Deliberate, but it will go out of date at launch | Update at launch |
+| 5 | What's new page not linked | `whats-new/` | Only opened from inside the app | Looks intended | None |
+| 6 | Custom domain | `README.md:8` (not on the site) | "Later, add the custom domain `weave.mobilemayank.com`" | Still a to-do | Set up the domain in Netlify |
+| — | Demo input example text | `index.html:383` | `placeholder="Call mum tomorrow 6pm"` | Example text in the demo input, not a placeholder | None |
